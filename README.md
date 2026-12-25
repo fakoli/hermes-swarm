@@ -29,6 +29,7 @@ See [docs/anvil-state-integration.md](docs/anvil-state-integration.md) and [ADR-
 
 - [docs/architecture.md](docs/architecture.md) — roles, boundaries, state ownership, data model, authority modes.
 - [docs/anvil-state-integration.md](docs/anvil-state-integration.md) — direct integration contract, command/JSON surfaces, compatibility and failure rules.
+- [docs/research/antigravity-orchestration-modes.md](docs/research/antigravity-orchestration-modes.md) — official Antigravity website research: Orchestrator, subagents, Boost, Swarm, Dynamic Workflows, Teamwork, and execution modes.
 - [docs/design/m1-plan.md](docs/design/m1-plan.md) — approved M1 design (Revision 18, public-safe copy).
 - [docs/design/review-summary.md](docs/design/review-summary.md) — independent review outcome and artifact.
 - [docs/decisions/](docs/decisions/) — architecture decisions.

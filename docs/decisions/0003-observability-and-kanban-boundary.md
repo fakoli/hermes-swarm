@@ -7,6 +7,8 @@
 
 The Antigravity Swarm article's verified strength was coordination observability: coordinator-centered topology, per-agent context/conversation inspection, agent-to-agent messaging, message logs, and replay/GIF export. It also showed Anvil State acting as the harness-neutral ledger while Swarm exposed how agents handled locks and reviews. Hermes has per-session/delegation transcripts and Kanban events, but no unified role/message coordination graph.
 
+**Update (2026-12-24):** Official Antigravity docs now document multiple distinct orchestration modes (Orchestrator model pairing, subagents, Boost, Swarm, Dynamic Workflows, Teamwork) and their user-facing coordination mechanics, including Swarm's shared board/verifier/monitor, Teamwork's milestone gates, and Dynamic Workflows' scripted `parallel()`/`pipeline()` agents. Low-level internals remain unspecified. See [`docs/research/antigravity-orchestration-modes.md`](../research/antigravity-orchestration-modes.md).
+
 ## Decision
 
 1. **Coordination events** are append-only records in the Hermes Swarm sidecar keyed by task/claim/round/head with actor, role, event kind, delegation/subagent IDs, and transcript pointers. Event kinds cover claims, submissions, findings, fixes, reviews, holds, recoveries, and landings.

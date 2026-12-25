@@ -60,6 +60,7 @@ Gate to M1 coding: all pre-build interface items in `docs/checklists/pre-build-i
 
 ## M2 candidates (after M1 is verified)
 
+- Evaluate Dynamic Workflows-style scripted fan-out (`parallel()`/`pipeline()` with structured per-agent outputs) for repeatable review/audit batches; research only, not M1 scope.
 - Hermes-native hook adapter (`session-start`, `pre-edit`, `post-edit`, heartbeat) and/or MCP stdio adapter.
 - Optional Kanban schema patch or explicit Kanban Swarm v1 mapping.
 - Kanban-dispatched worker exclusive mode with single-claim authority.
