@@ -12,6 +12,7 @@ Start with the architecture and the approved M1 design.
 | [decisions/0001-standalone-repo-and-anvil-state-boundary.md](decisions/0001-standalone-repo-and-anvil-state-boundary.md) | Standalone repo and direct Anvil State-RS boundary |
 | [decisions/0002-authority-claim-evidence-and-review-gates.md](decisions/0002-authority-claim-evidence-and-review-gates.md) | Authority modes, claims, evidence, delivery, and review gates |
 | [decisions/0003-observability-and-kanban-boundary.md](decisions/0003-observability-and-kanban-boundary.md) | Coordination replay and optional passive Kanban mirror |
+| [decisions/0004-hermes-harness-compatibility-and-core-change-boundary.md](decisions/0004-hermes-harness-compatibility-and-core-change-boundary.md) | What is plugin-compatible vs what needs Hermes core/runtime changes |
 | [checklists/pre-build-interface-verification.md](checklists/pre-build-interface-verification.md) | Must be completed before M1 coding |
 | [roadmap.md](roadmap.md) | Milestones, M1 acceptance criteria, deferred M2 work |
 

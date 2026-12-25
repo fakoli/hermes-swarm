@@ -71,6 +71,7 @@ Gate to M1 coding: all pre-build interface items in `docs/checklists/pre-build-i
 
 ## Open implementation choices
 
+- **Hermes harness boundary:** M1 is plugin/skill/sidecar compatible and does not require Hermes core changes. Exact Antigravity Swarm/Teamwork harness-native parity would require core runtime changes (persistent wakeable workers, peer message bus, per-child workspace/model controls, native UI); those are explicitly deferred unless prioritized. See ADR-0004.
 - **Implementation language/runtime:** still open. Candidates are Rust (aligns with Anvil State-RS, single binary) or Python (managed with `uv`, faster Hermes integration). The design contract is language-neutral: a deterministic local CLI/gate executable plus Hermes skill documents.
 - **Default policy/config placement:** verify whether the per-repo `integration_branch` setting belongs in per-repo sidecar config rather than global `policy.toml` (raised as a review nit).
 - **Hermes hook/MCP integration:** deferred until M1 CLI contract is verified.

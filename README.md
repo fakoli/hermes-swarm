@@ -32,7 +32,7 @@ See [docs/anvil-state-integration.md](docs/anvil-state-integration.md) and [ADR-
 - [docs/research/antigravity-orchestration-modes.md](docs/research/antigravity-orchestration-modes.md) — official Antigravity website research: Orchestrator, subagents, Boost, Swarm, Dynamic Workflows, Teamwork, and execution modes.
 - [docs/design/m1-plan.md](docs/design/m1-plan.md) — approved M1 design (Revision 18, public-safe copy).
 - [docs/design/review-summary.md](docs/design/review-summary.md) — independent review outcome and artifact.
-- [docs/decisions/](docs/decisions/) — architecture decisions.
+- [docs/decisions/](docs/decisions/) — architecture decisions, including the Hermes harness compatibility and core-change boundary.
 - [docs/checklists/pre-build-interface-verification.md](docs/checklists/pre-build-interface-verification.md) — mandatory interface checks before M1 coding.
 - [docs/roadmap.md](docs/roadmap.md) — M1 scope, acceptance criteria, and deferred M2 work.
 
