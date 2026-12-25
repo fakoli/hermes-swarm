@@ -1,0 +1,39 @@
+{
+  "verdict": "APPROVE",
+  "summary": "Revision 18 is factually honest, internally consistent, concurrency-safe, and tightly scoped for an M1 implementation with zero Hermes core or config edits. Authority boundaries, single-use grant consumption and recovery ordering, dead-session reconciliation, frozen-head review provenance, per-role reset epochs, and local-inference capacity sharing are all coherently specified with concrete pre-build interface verifications and deterministic tests. Zero blocker or should_fix findings remain; only minor implementation-clarity nits are noted.",
+  "findings": [
+    {
+      "severity": "nit",
+      "area": "review-reset / retry counting",
+      "finding": "Section 5 and Section 9 A.12 state that the exhausting 3rd failed angle attempt in record-verdict requires 2 prior retry events 'for that round/role' without explicitly appending 'at the role's current active reset_epoch'.",
+      "why_it_matters": "Although retry events carry per-role reset_epoch and review-reset is defined to reset retry counters via reset_epoch, an implementer reading A.12 in isolation could accidentally count epoch-0 retry events during epoch 1 and prematurely terminate a fresh post-reset attempt.",
+      "fix": "Specify explicitly in the record-retry-event and record-verdict specs that attempt counting and the 2-prior-retry-events precondition are scoped to (task_id, claim_id, round_id, head_sha, role, active_reset_epoch), while forbidden delegation/subagent/transcript IDs remain scoped across all epochs in that round."
+    },
+    {
+      "severity": "nit",
+      "area": "deliver / terminate-decision split-brain guard",
+      "finding": "terminate-decision with expected_claim_id allows claim_state in {active, awaiting_delivery, held}, which does not explicitly reject a held claim whose reason is pending_record_landing (where git main has already advanced to approved_head_sha and/or a landing receipt exists).",
+      "why_it_matters": "Type 2 grants are human-minted and bound to expected task/claim/head/status, so risk is low, but releasing or rejecting an Anvil claim after git main has already fast-forwarded would deepen split-brain instead of routing to Type 3 record-landing.",
+      "fix": "Add the same guard used in rework-round: make claim-bound terminate-decision fail closed when a sidecar landing receipt exists or claim_state == held with reason pending_record_landing (or approved_head_sha is already an ancestor of main), directing recovery to Type 3 record-landing."
+    },
+    {
+      "severity": "nit",
+      "area": "policy.toml / integration_branch scoping",
+      "finding": "integration_branch (default main) is placed in the global $HERMES_SWARM_STATE_DIR/policy.toml rather than per-repo config, whereas sidecar databases are per-repo (<repo-key>.sqlite).",
+      "why_it_matters": "If the operator later runs M1 against two repositories with different default integration branches (for example main vs master), a single global key in policy.toml will collide across repos.",
+      "fix": "Keep integration_branch = \"main\" as the global default in policy.toml and allow an optional per-repo override table such as [repos.<repo_key>] integration_branch = \"...\"."
+    },
+    {
+      "severity": "nit",
+      "area": "concurrency / multi-angle retry and dead-session Case C phrasing",
+      "finding": "Two small phrasing ambiguities remain: (1) Section 6.6/7 refer to retrying a 'single errored/timed-out angle' without explicitly stating how to retry if 2 of the 3 initial angle reviewers error/timeout in the same batch; (2) Section 6.8 says deliver land failure on main != round.base_sha routes to Execute rework-round, whereas a dead-session awaiting_delivery claim preserved by Session B cannot use rework-round due to the coordinator_session ownership guard.",
+      "why_it_matters": "Both behaviors are already unambiguous from the surrounding invariants (3-slot cap with builders drained and sibling verdicts withheld; reconcile branch 3 marking stale_base_dead_session for Type 2 release + fresh claim), so clarifying them simply prevents implementer guesswork.",
+      "fix": "Clarify that when 1 or 2 angles error/timeout in a round, only the failed angle(s) are retried (with builders drained and sibling verdicts withheld, within the 3-slot cap), and note in Section 6.8 that stale-base routing for a dead-session preserved awaiting_delivery claim goes via reconcile (stale_base_dead_session) + Type 2 release + fresh claim rather than rework-round."
+    }
+  ],
+  "open_questions": [
+    "Authorization to proceed with M1 pre-build interface verification and implementation, and target repository choice (new plugins/hermes-swarm package in fakoli/agent-plugins vs standalone fakoli/hermes-swarm repo).",
+    "Confirmation that the recommended hybrid Anvil State architecture (rather than the pure-Hermes plugin fallback) is approved for M1.",
+    "Confirmation that M1's rebase-only linear integration policy (with merge-commit landing deferred to M2) is compatible with all target repositories."
+  ]
+}
